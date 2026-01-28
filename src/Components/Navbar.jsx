@@ -1,19 +1,32 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { HiMenu, HiX, HiBell } from "react-icons/hi";
+import { HiMenu, HiX, HiBell, HiChevronDown } from "react-icons/hi";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [user, setUser] = useState(null);
+
   const navigate = useNavigate();
   const location = useLocation();
+  const profileRef = useRef();
 
-  // Update user on mount AND route change
+  // Load user from localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
-    if (storedUser) setUser(JSON.parse(storedUser));
-    else setUser(null);
+    setUser(storedUser ? JSON.parse(storedUser) : null);
   }, [location]);
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const isDashboard = location.pathname.startsWith("/dashboard");
 
@@ -32,6 +45,7 @@ const Navbar = () => {
 
         {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-8">
+
           {(!user || !isDashboard) && (
             <>
               <Link to="/" className="font-semibold">Home</Link>
@@ -42,7 +56,6 @@ const Navbar = () => {
             </>
           )}
 
-          {/* Show LOGIN only if user not logged in */}
           {!user && (
             <Link
               to="/login"
@@ -52,30 +65,62 @@ const Navbar = () => {
             </Link>
           )}
 
-          {/* Dashboard user info */}
+          {/* DASHBOARD PROFILE */}
           {user && isDashboard && (
-            <div className="flex items-center gap-4">
+            <div className="relative flex items-center gap-4" ref={profileRef}>
+
+              {/* Notification */}
               <div className="relative cursor-pointer">
                 <HiBell className="text-2xl text-gray-700" />
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">
                   3
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+
+              {/* Profile */}
+              <div
+                className="flex items-center gap-2 cursor-pointer"
+                onClick={() => setProfileOpen(!profileOpen)}
+              >
                 <img
-                  src="https://i.pravatar.cc/40"
+                  src={user.avatar || "https://i.pravatar.cc/40"}
                   alt="user"
                   className="h-9 w-9 rounded-full"
                 />
-                <span className="font-semibold text-gray-800">{user.name}</span>
+                <span className="font-semibold">{user.name}</span>
+                <HiChevronDown className={`${profileOpen ? "rotate-180" : ""} transition-transform`} />
               </div>
+
+              {/* Profile Dropdown */}
+              {profileOpen && (
+                <div className="absolute right-0 top-12 w-44 bg-white shadow-xl rounded-lg border flex flex-col z-50">
+                  <Link
+                    to="/profile"
+                    className="block px-4 py-2 hover:bg-gray-100"
+                    onClick={() => setProfileOpen(false)}
+                  >
+                    Edit Profile
+                  </Link>
+
+                  <button
+                    className="w-full text-left px-4 py-2 hover:bg-gray-100 text-red-600"
+                    onClick={() => {
+                      localStorage.removeItem("user");
+                      setProfileOpen(false);
+                      navigate("/login");
+                    }}
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
 
         {/* MOBILE MENU BUTTON */}
         <button
-          className="md:hidden text-2xl text-gray-800"
+          className="md:hidden text-2xl"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           {isMenuOpen ? <HiX /> : <HiMenu />}
@@ -85,13 +130,14 @@ const Navbar = () => {
       {/* MOBILE MENU */}
       {isMenuOpen && (
         <div className="md:hidden mt-4 bg-white shadow-md rounded-lg py-4 px-6 flex flex-col gap-4">
+
           {(!user || !isDashboard) && (
             <>
-              <Link to="/" className="font-semibold" onClick={() => setIsMenuOpen(false)}>Home</Link>
-              <Link to="/kits" className="font-semibold" onClick={() => setIsMenuOpen(false)}>Kits</Link>
-              <Link to="/robots" className="font-semibold" onClick={() => setIsMenuOpen(false)}>Robots</Link>
-              <Link to="/about" className="font-semibold" onClick={() => setIsMenuOpen(false)}>AboutUs</Link>
-              <Link to="/contact" className="font-semibold" onClick={() => setIsMenuOpen(false)}>ContactUs</Link>
+              <Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+              <Link to="/kits" onClick={() => setIsMenuOpen(false)}>Kits</Link>
+              <Link to="/robots" onClick={() => setIsMenuOpen(false)}>Robots</Link>
+              <Link to="/about" onClick={() => setIsMenuOpen(false)}>AboutUs</Link>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>ContactUs</Link>
             </>
           )}
 
@@ -105,11 +151,27 @@ const Navbar = () => {
             </Link>
           )}
 
-          {/* Dashboard user info for mobile */}
+          {/* Dashboard Profile Mobile */}
           {user && isDashboard && (
-            <div className="flex items-center gap-3">
-              <HiBell className="text-2xl text-gray-700" />
-              <span className="font-semibold">{user.name}</span>
+            <div className="flex flex-col gap-2">
+              <Link
+                to="/profile"
+                className="font-semibold"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Edit Profile
+              </Link>
+
+              <button
+                className="text-left text-red-600 font-semibold"
+                onClick={() => {
+                  localStorage.removeItem("user");
+                  setIsMenuOpen(false);
+                  navigate("/login");
+                }}
+              >
+                Logout
+              </button>
             </div>
           )}
         </div>

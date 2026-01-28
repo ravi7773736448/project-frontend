@@ -19,6 +19,7 @@ import TermsAndConditions from "./Components/TermsAndConditions";
 import Privacy from "./Components/Privacy";
 import Kits from "./Components/Kits";
 import Dashboard from "./Components/Dashboard";
+import Profile from "./Components/Profile";
 
 function App() {
   return (
@@ -44,6 +45,8 @@ function App() {
               <Route path="/robots" element={<Robots />} />
               <Route path="/robots/:id" element={<RobotDetails />} />
               <Route path="/about" element={<AboutUs />} />
+              <Route path="/profile" element={<Profile/>} />
+
               <Route
                 path="/cart"
                 element={<div className="p-8 text-center">Cart Page</div>}

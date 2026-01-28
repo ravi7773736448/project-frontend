@@ -49,30 +49,19 @@ const Home = () => {
 
             <p className="mt-4 text-base sm:text-lg md:text-2xl font-medium text-white max-w-md sm:max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               Making <strong>robotics</strong>, <strong>AI</strong>, and{" "}
-              <strong>technology education</strong> approachable, practical, and exciting
-              for learners of all ages.
+              <strong>technology education</strong> approachable, practical, and
+              exciting for learners of all ages.
             </p>
 
-<<<<<<< HEAD
+            {/* CTA Button */}
             <Link
               to="/kits"
               className="mt-6 sm:mt-10 inline-block bg-[#EC7B21] text-white px-8 sm:px-12 py-3 sm:py-4 rounded-lg font-semibold text-lg
-               shadow-lg hover:shadow-[0_8px_15px_rgba(236,123,33,0.7)]
-               transition-shadow duration-300 hover:scale-105"
+              shadow-lg hover:shadow-[0_8px_15px_rgba(236,123,33,0.7)]
+              transition-all duration-300 hover:scale-105"
             >
-              Explore RobotKits
+              Explore Robot Kits
             </Link>
-=======
-              <Link
-  to="/kits"
-  className="mt-6 sm:mt-10 inline-block bg-[#EC7B21] text-white px-8 sm:px-12 py-3 sm:py-4 rounded-lg font-semibold text-lg
-             shadow-lg hover:shadow-[0_8px_15px_rgba(236,123,33,0.7)]
-             transition-shadow duration-300 hover:scale-105"
->
-  Explore Robot Kits
-</Link>
-
->>>>>>> 01a0ad3c1304da35f2186412dbfd26f0300bb311
           </div>
         </section>
 
@@ -86,12 +75,12 @@ const Home = () => {
               </h2>
               <p className="text-gray-800 text-base sm:text-lg md:text-xl leading-relaxed">
                 Explore the world of robotics and AI with hands-on kits and guided projects.
-                Whizrobo makes learning tech fun, practical, and accessible for everyone — from beginners to enthusiasts.
+                Whizrobo makes learning tech fun, practical, and accessible for everyone.
               </p>
               <Link
                 to="/kits"
                 className="inline-block bg-[#EC7B21] text-white px-6 sm:px-10 py-3 sm:py-4 rounded-xl font-semibold 
-                   shadow-lg hover:shadow-2xl transition-transform duration-300 hover:scale-105"
+                shadow-lg hover:shadow-2xl transition-transform duration-300 hover:scale-105"
               >
                 Discover Our Kits
               </Link>
@@ -125,8 +114,8 @@ const Home = () => {
           <a
             href="https://play.google.com/store/apps/details?id=com.whizrobo&pcampaignid=web_share"
             className="mt-4 px-8 py-3 bg-[#EC7B21] text-white rounded-lg font-semibold text-lg
-                       shadow-lg hover:shadow-[0_8px_15px_rgba(236,123,33,0.7)]
-                       transition-shadow duration-300 hover:scale-105 text-center"
+            shadow-lg hover:shadow-[0_8px_15px_rgba(236,123,33,0.7)]
+            transition-all duration-300 hover:scale-105 text-center"
           >
             Download
           </a>
